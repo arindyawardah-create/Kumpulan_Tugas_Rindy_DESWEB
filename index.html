@@ -1,63 +1,716 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kumpulan Tugas Desain Web</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desain Web | Student Portfolio</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f9;
-            margin: 0;
-            padding: 40px 20px;
-            color: #333;
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-        .container {
-            max-width: 850px;
-            margin: auto;
-            background-color: white;
-            padding: 30px;
-            border-radius: 12px;
-        }
+:root {
+    --navy: #102d5e;
+    --blue: #347bd1;
+    --sky: #83baf0;
+    --baby: #dceeff;
+    --pale: #f3f8ff;
+    --white: #ffffff;
+    --text: #24416d;
+}
 
-        h1 {
-            color: #315b80;
-            text-align: center;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        p {
-            text-align: center;
-            line-height: 1.6;
-        }
+body {
+    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+    background: var(--pale);
+    color: var(--navy);
+}
 
-        li {
-            margin: 15px 0;
-        }
-    </style>
+/* NAVIGATION */
+nav {
+    height: 75px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10%;
+    background: rgba(255,255,255,.94);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 18px #173b6710;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--navy);
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.github-btn {
+    background: var(--navy);
+    color: white !important;
+    padding: 11px 22px;
+    border-radius: 30px;
+}
+
+/* HERO */
+.hero {
+    min-height: 440px;
+    padding: 75px 10% 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background: linear-gradient(120deg, #e7f3ff, #c7e2ff, #eaf5ff);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    background: #ffffff55;
+    border-radius: 50%;
+    right: 5%;
+    top: -150px;
+}
+
+.hero-content {
+    max-width: 530px;
+    position: relative;
+    z-index: 2;
+}
+
+.tag {
+    display: inline-block;
+    background: white;
+    color: var(--blue);
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 57px);
+    line-height: 1.18;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #3987df;
+}
+
+.hero p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #49658c;
+    max-width: 470px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 28px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 23px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: #2869b9;
+    color: white;
+    box-shadow: 0 7px 18px #2869b933;
+}
+
+.btn-secondary {
+    background: white;
+    color: var(--navy);
+    border: 1px solid #a7c9ed;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+/* LAPTOP ILLUSTRATION */
+.illustration {
+    width: 390px;
+    min-width: 280px;
+    height: 290px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.glow {
+    position: absolute;
+    width: 300px;
+    height: 250px;
+    border-radius: 50%;
+    background: #9bc8f5;
+    filter: blur(35px);
+    opacity: .55;
+}
+
+.laptop {
+    position: relative;
+    z-index: 2;
+    width: 300px;
+}
+
+.screen {
+    height: 185px;
+    background: linear-gradient(140deg,#163d75,#347dd0);
+    border: 9px solid #eaf5ff;
+    border-radius: 15px;
+    box-shadow: 0 12px 25px #214d8050;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 58px;
+    font-weight: 800;
+}
+
+.base {
+    width: 340px;
+    height: 17px;
+    background: linear-gradient(90deg,#8bb9e8,#f1f8ff,#7baee0);
+    border-radius: 4px 4px 17px 17px;
+    margin-left: -20px;
+}
+
+.book {
+    position: absolute;
+    left: 0;
+    bottom: 45px;
+    font-size: 55px;
+    z-index: 3;
+}
+
+.plant {
+    position: absolute;
+    right: -10px;
+    bottom: 30px;
+    font-size: 55px;
+    z-index: 3;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+    padding: 0 10%;
+    margin-top: -38px;
+    position: relative;
+    z-index: 5;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 23px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 9px 25px #234d7812;
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #e5f1ff;
+    font-size: 26px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+    color: var(--navy);
+}
+
+.stat-card p {
+    color: #7187a5;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* MATERIALS */
+.section {
+    padding: 90px 10% 75px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-heading .label {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    font-size: 14px;
+    color: #7185a2;
+    line-height: 1.8;
+}
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.module-card {
+    background: white;
+    border: 1px solid #e4effb;
+    padding: 23px;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: .3s;
+    box-shadow: 0 5px 15px #214c7810;
+}
+
+.module-card:hover {
+    transform: translateY(-6px);
+    border-color: #9fc8f0;
+    box-shadow: 0 13px 25px #214c7818;
+}
+
+.module-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.icon-blue { background: #e2f0ff; }
+.icon-sky { background: #dff5ff; }
+.icon-purple { background: #eceaff; }
+.icon-yellow { background: #fff3d7; }
+.icon-green { background: #e2f7f0; }
+
+.module-card small {
+    color: #7790af;
+    font-size: 11px;
+}
+
+.module-card h3 {
+    font-size: 15px;
+    margin-top: 4px;
+}
+
+.module-card .arrow {
+    margin-left: auto;
+    color: #438bd6;
+    font-size: 21px;
+}
+
+/* ABOUT */
+.about {
+    margin: 0 10% 80px;
+    padding: 35px;
+    background: linear-gradient(120deg,#d9ecff,#edf6ff);
+    border-radius: 23px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.about-icon {
+    font-size: 55px;
+}
+
+.about h2 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.about p {
+    font-size: 13px;
+    color: #5c7495;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+footer {
+    padding: 35px 10%;
+    background: #153563;
+    text-align: center;
+    color: white;
+}
+
+footer h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #c4dcf7;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    nav {
+        padding: 0 6%;
+    }
+
+    .hero {
+        padding: 60px 7%;
+    }
+
+    .illustration {
+        width: 300px;
+    }
+
+    .stats, .section {
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+
+    .modules {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    nav {
+        height: auto;
+        padding: 18px 6%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .github-btn {
+        padding: 8px 12px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 6%;
+    }
+
+    .hero p {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .illustration {
+        width: 100%;
+        height: 230px;
+        min-width: 0;
+    }
+
+    .laptop {
+        width: 235px;
+    }
+
+    .screen {
+        height: 145px;
+        font-size: 45px;
+    }
+
+    .base {
+        width: 265px;
+        margin-left: -15px;
+    }
+
+    .book {
+        left: 0;
+        font-size: 38px;
+    }
+
+    .plant {
+        right: 0;
+        font-size: 40px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        padding: 0 6%;
+        margin-top: 20px;
+        gap: 12px;
+    }
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .modules {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        margin: 0 6% 60px;
+        padding: 25px;
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
 </head>
 
 <body>
-    <div class="container">
-        <h1>Kumpulan Tugas Desain Web</h1>
+
+<nav>
+    <div class="logo">▣ Desain<span>Web.</span></div>
+
+    <div class="nav-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#materi">Materi</a>
+        <a href="#materi">Tugas</a>
+        <a href="#tentang">Tentang</a>
+        <a class="github-btn"
+           href="https://github.com/arindyawardah-create/Kumpulan_Tugas_Rindy_DESWEB"
+           target="_blank">GitHub ↗</a>
+    </div>
+</nav>
+
+<section class="hero" id="beranda">
+    <div class="hero-content">
+        <div class="tag">✦ STUDENT PORTFOLIO</div>
+
+        <h1>Kumpulan Tugas<br><span>Desain Web</span></h1>
 
         <p>
-            Repository ini berisi kumpulan tugas
-            mata kuliah Desain Web selama perkuliahan.
+            Dokumentasi materi dan hasil tugas mata kuliah
+            Desain Web selama perkuliahan. Tempat menyimpan,
+            mempelajari, dan mengeksplorasi dunia pengembangan website.
         </p>
 
-        <h2>Daftar Materi dan Tugas</h2>
+        <div class="hero-buttons">
+            <a href="#materi" class="btn btn-primary">
+                Lihat Materi →
+            </a>
 
-        <ul>
-            <li>Modul 2 - HTML</li>
-            <li>Modul 3 - CSS</li>
-            <li>Modul 4 - CSS Lanjut</li>
-            <li>Modul 5 - Responsive Web Design</li>
-            <li>Modul 6 - JavaScript</li>
-            <li>Modul 8 - Bootstrap</li>
-            <li>Modul 9 - Web Storage</li>
-        </ul>
+            <a href="#tentang" class="btn btn-secondary">
+                Tentang Website
+            </a>
+        </div>
     </div>
+
+    <div class="illustration">
+        <div class="glow"></div>
+
+        <div class="book">📚</div>
+
+        <div class="laptop">
+            <div class="screen">&lt;/&gt;</div>
+            <div class="base"></div>
+        </div>
+
+        <div class="plant">🪴</div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div>
+            <h2>07</h2>
+            <p>Modul Materi</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📁</div>
+        <div>
+            <h2>07</h2>
+            <p>Topik Pembelajaran</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div>
+            <h2>2026</h2>
+            <p>Tahun Akademik</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="materi">
+    <div class="section-heading">
+        <div class="label">MY LEARNING JOURNEY</div>
+        <h2>Materi & Tugas</h2>
+        <p>
+            Berikut adalah materi dan tugas yang telah dipelajari
+            pada mata kuliah Desain Web.
+        </p>
+    </div>
+
+    <div class="modules">
+
+        <div class="module-card">
+            <div class="module-icon icon-blue">🌐</div>
+            <div>
+                <small>Modul 02</small>
+                <h3>HTML</h3>
+            </div>
+            <div class="arrow">→</div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-icon icon-sky">🎨</div>
+            <div>
+                <small>Modul 03</small>
+                <h3>CSS</h3>
+            </div>
+            <div class="arrow">→</div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-icon icon-purple">💻</div>
+            <div>
+                <small>Modul 04</small>
+                <h3>CSS Lanjut</h3>
+            </div>
+            <div class="arrow">→</div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-icon icon-green">📱</div>
+            <div>
+                <small>Modul 05</small>
+                <h3>Responsive Web Design</h3>
+            </div>
+            <div class="arrow">→</div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-icon icon-yellow">⚡</div>
+            <div>
+                <small>Modul 06</small>
+                <h3>JavaScript</h3>
+            </div>
+            <div class="arrow">→</div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-icon icon-purple">🧩</div>
+            <div>
+                <small>Modul 08</small>
+                <h3>Bootstrap</h3>
+            </div>
+            <div class="arrow">→</div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-icon icon-blue">🗄️</div>
+            <div>
+                <small>Modul 09</small>
+                <h3>Web Storage</h3>
+            </div>
+            <div class="arrow">→</div>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="tentang">
+    <div class="about-icon">📘</div>
+    <div>
+        <h2>Tentang Website</h2>
+        <p>
+            Website ini dibuat sebagai portofolio digital untuk
+            mendokumentasikan materi dan tugas mata kuliah Desain Web.
+            Melalui website ini, setiap proses pembelajaran disusun
+            menjadi arsip digital yang mudah diakses.
+        </p>
+    </div>
+</section>
+
+<footer>
+    <h3>DESAIN WEB PORTFOLIO</h3>
+    <p>Dokumentasi Pembelajaran dan Praktikum</p>
+    <p>© 2026 | Hosted with GitHub Pages</p>
+</footer>
+
 </body>
 </html>
